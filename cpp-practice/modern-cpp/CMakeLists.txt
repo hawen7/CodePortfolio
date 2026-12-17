@@ -1,0 +1,5 @@
+foreach(demo raii_demo template_demo stl_algo concurrency_demo)
+    add_executable(${demo} ${demo}.cpp)
+endforeach()
+find_package(Threads REQUIRED)
+target_link_libraries(concurrency_demo PRIVATE Threads::Threads)

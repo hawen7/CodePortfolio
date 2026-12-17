@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project(qt_toolbox LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Core Network SerialPort)
+
+add_library(frame_log STATIC common/frame_log.cpp)
+target_include_directories(frame_log PUBLIC common)
+target_link_libraries(frame_log PUBLIC Qt6::Core)
+
+function(add_demo name dir)
+    file(GLOB sources ${dir}/*.cpp ${dir}/*.h)
+    add_executable(${name} ${sources})
+    target_link_libraries(${name} PRIVATE frame_log Qt6::Core Qt6::Network Qt6::SerialPort)
+endfunction()
+
+add_demo(tcp_server_demo  tcp)
+add_demo(udp_demo         udp)
+add_demo(http_demo        http)
+add_demo(mqtt_demo        mqtt)
+add_demo(serial_demo      serial)

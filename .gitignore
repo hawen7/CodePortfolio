@@ -1,0 +1,35 @@
+# 构建产物
+build/
+_build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*_autogen/
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.axf
+*.d
+*.sct
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.vs/
+*.user
+Thumbs.db
+.DS_Store
+__pycache__/
+*.pyc
+
+# 本地输出
+mmap_copy.csv
+raii_demo_output.txt
+out.csv
