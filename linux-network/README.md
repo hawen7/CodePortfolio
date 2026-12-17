@@ -10,14 +10,19 @@ select / epoll(LT+ET)、非阻塞 connect、线程池、mmap 文件处理。
 | `tcp_client.c` | 非阻塞 connect + select 超时、心跳保活、断线指数退避重连 |
 | `thread_pool.c/.h` | pthread + 互斥锁 + 条件变量 + 任务队列 |
 | `file_io_demo.c` | open/fstat/mmap 拷贝文件，逐行解析 CSV |
-| `scripts/smoke_test.sh` | 起服务端、跑客户端、校验回显的冒烟脚本 |
+| `scripts/smoke_test.sh` | 起服务端、跑客户端、校验回显的冒烟脚本（从任意目录调用均可） |
 
 ## 构建（Linux / WSL / Ubuntu）
 
 ```bash
 make
 bash scripts/smoke_test.sh
+# 也可以单独跑客户端，参数 2 表示连 2 轮后自行退出，不带参数则一直运行
+./tcp_client 2
 ```
+
+冒烟脚本用端口 19090；若被占用会直接报 `server not running`，换个端口即可
+（改 `epoll_echo_server.c` 与 `tcp_client.c` 里的 `PORT` / `SERVER_PORT`）。
 
 设计笔记：
 

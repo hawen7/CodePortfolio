@@ -40,10 +40,13 @@ static int connect_with_timeout(const char* ip, unsigned short port)
     return fd;
 }
 
-int main(void)
+int main(int argc, char** argv)
 {
+    /* 可选参数：连续连接轮数；0（默认）表示一直运行，冒烟脚本传 2 */
+    int max_loops = (argc > 1) ? atoi(argv[1]) : 0;
     unsigned int backoff = 1;
     int round = 0;
+    int loops = 0;
     for (;;) {
         int fd = connect_with_timeout(SERVER_IP, SERVER_PORT);
         if (fd < 0) {
@@ -67,6 +70,7 @@ int main(void)
         }
         close(fd);
         printf("closed, reconnect\n");
+        if (max_loops > 0 && ++loops >= max_loops) break;
         sleep(1);
     }
     return 0;

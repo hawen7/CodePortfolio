@@ -13,11 +13,8 @@
 
 #define PORT        19090
 #define MAX_EVENTS  1024
-#define MAX_CONN    4096
 #define BUF_SIZE    4096
 
-typedef struct { int fd; char buf[BUF_SIZE]; size_t len; } conn_t;
-static conn_t conns[MAX_CONN];
 static int running = 1;
 
 static int set_nonblock(int fd)
@@ -47,6 +44,8 @@ static void handle_read(int epfd, int fd)
             ssize_t sent = 0;
             while (sent < n) {
                 ssize_t w = write(fd, tmp + sent, (size_t)(n - sent));
+                /* 练习实现：ET 下若发送缓冲满会丢剩余字节；
+                   生产代码需 per-conn 发送缓冲 + EPOLLOUT 事件续写 */
                 if (w < 0) { if (errno == EAGAIN) break; return; }
                 sent += w;
             }
@@ -55,7 +54,6 @@ static void handle_read(int epfd, int fd)
         if (n == 0) {
             epoll_ctl(epfd, EPOLL_CTL_DEL, fd, NULL);
             close(fd);
-            if (fd >= 0 && fd < MAX_CONN) conns[fd].fd = -1;
             return;
         }
         if (errno == EINTR) continue;
@@ -70,7 +68,6 @@ int main(void)
 {
     signal(SIGPIPE, SIG_IGN);            /* 对端关闭后写不会终止进程 */
     signal(SIGINT, on_signal);
-    for (int i = 0; i < MAX_CONN; ++i) conns[i].fd = -1;
 
     int lfd = socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0);
     if (lfd < 0) { perror("socket"); return 1; }
@@ -98,7 +95,6 @@ int main(void)
                 for (;;) {
                     int c = accept4(lfd, NULL, NULL, SOCK_NONBLOCK | SOCK_CLOEXEC);
                     if (c < 0) { if (errno == EAGAIN || errno == EINTR) break; continue; }
-                    if (c < MAX_CONN) conns[c].fd = c;
                     add_event(epfd, c, EPOLLIN | EPOLLET | EPOLLRDHUP);
                 }
             } else if (events[i].events & (EPOLLIN | EPOLLRDHUP | EPOLLERR | EPOLLHUP)) {
