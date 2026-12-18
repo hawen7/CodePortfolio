@@ -11,16 +11,22 @@
 | `题单核验.md` | 48 个题号的联网核验结论、力扣 ↔ OD 核心代码模式接口差异、真题易错点对照 |
 | `刷题记录.md` | 逐题记录：原始代码、正确性/复杂度分析、暴露的问题、水平画像 |
 | `src/<题号>_<题名>.c` | 一题一文件：原始实现**原样保留** + 正解 + `main()` 自测 |
-| `Makefile` | `make test` 一键编译运行全部题目的自测 |
+| `practice/` | 当前练习题骨架：题面 + 核心代码模式签名 + 边界自测，**只留函数体待填** |
+| `Makefile` | `make test` 跑已完成题目（全绿）；`make practice` 跑当前练习骨架 |
 
 ## 运行
 
 ```bash
-cd leetcode && make test
+cd leetcode && make test       # 已完成题目的自测，保持全绿
+cd leetcode && make practice   # 当前练习题：填完函数体后跑，全通过即完成
 ```
 
-每个 `src/*.c` 自带 `main()`，`make test` 会全部编译并运行，
-编译选项 `-std=c11 -Wall -Wextra -Wpedantic -O2`，要求零警告。
+`src/*.c` 是已完成题目的记录，`practice/*.c` 是当前待做的练习骨架，两者分开，
+所以骨架未填完时 `make test` 仍全绿。编译选项 `-std=c11 -Wall -Wextra -Wpedantic -O2`，要求零警告。
+
+当前练习：`practice/27_remove_element.c`（对应题单 ★ 下一题）。
+只改 `remove_element` 的函数体，8 组边界自测已铺好；未填完时 `make practice` 会故意失败作为反馈。
+填完把文件发来，我按七项格式记 #002 并更新水平画像。
 
 ## 记录格式（每道题固定这七项）
 
