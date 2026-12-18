@@ -3,7 +3,7 @@ CC      = gcc
 CFLAGS  := -std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude
 SRC     := src/od_util.c
 TEMPLATES := sliding_window interval_merge grid_bfs dp_knapsack binary_answer \
-             string_basics hash_count multi_sort simulation stack_monotonic
+             string_basics hash_count multi_sort simulation stack_monotonic two_pointers
 TESTS   := build/test_od_util $(addprefix build/,$(TEMPLATES))
 
 .PHONY: all test clean
