@@ -24,9 +24,11 @@ cd leetcode && make practice   # 当前练习题：填完函数体后跑，全�
 `src/*.c` 是已完成题目的记录，`practice/*.c` 是当前待做的练习骨架，两者分开，
 所以骨架未填完时 `make test` 仍全绿。编译选项 `-std=c11 -Wall -Wextra -Wpedantic -O2`，要求零警告。
 
-当前练习：`practice/27_remove_element.c`（对应题单 ★ 下一题）。
-只改 `remove_element` 的函数体，8 组边界自测已铺好；未填完时 `make practice` 会故意失败作为反馈。
-填完把文件发来，我按七项格式记 #002 并更新水平画像。
+已完成：#001 283、#002 160。当前画像见 `能力画像.md`。
+用户可以自由选题，题单只是备选；参考标准答案后重写时，会额外记录独立完成程度。
+
+可选练习：`practice/27_remove_element.c`，只改 `remove_element` 的函数体，
+8 组边界自测已铺好；它不是强制下一题。想继续链表主线可做 141 或 203。
 
 ## 记录格式（每道题固定这七项）
 
