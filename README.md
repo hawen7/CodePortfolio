@@ -19,6 +19,7 @@ Qt 网络通信工具、Linux 网络编程、以及几个配套小工具。按�
 | `qt-toolbox/` | C++17 / Qt6 | TCP、UDP、HTTP、MQTT(手工组包)、QSerialPort 五个通信 demo | Qt6.11 + MinGW 构建 + MQTT 自测 |
 | `linux-network/` | C11 / POSIX | epoll ET、select 对照、非阻塞 connect、线程池、mmap 文件 I/O | Linux 下 `make` + 冒烟脚本 |
 | `python-tools/` | Python3 | 串口日志解析、CSV 合并、固件补齐与 CRC32 打包 | 标准库，直接运行 |
+| `od-prep/` | C11 | 核心代码模式机考工具库（动态数组/栈/环形队列/链式哈希/字符串分割/比较器）+ 滑动窗口、区间合并、网格 BFS/拓扑、背包 DP、二分答案 5 类母题模板 | `make test` 6 组自测全通过、零警告 |
 | `docs/` | — | 构建验证记录、代码讲解提纲 | — |
 
 ## 与简历技能的对应
@@ -38,6 +39,8 @@ Qt 网络通信工具、Linux 网络编程、以及几个配套小工具。按�
 ```bash
 # C 算法
 cd c-algorithms && make test
+# 机考 C 工具库与母题模板
+cd od-prep && make test
 # C++ 与 Qt（需要 Qt6 + MinGW）
 cd cpp-practice && cmake -S . -B build -G "MinGW Makefiles" && cmake --build build
 cd qt-toolbox   && cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_PREFIX_PATH=<Qt6>/mingw_64 && cmake --build build
