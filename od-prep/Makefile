@@ -2,7 +2,8 @@
 CC      = gcc
 CFLAGS  := -std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude
 SRC     := src/od_util.c
-TEMPLATES := sliding_window interval_merge grid_bfs dp_knapsack binary_answer
+TEMPLATES := sliding_window interval_merge grid_bfs dp_knapsack binary_answer \
+             string_basics hash_count multi_sort simulation stack_monotonic
 TESTS   := build/test_od_util $(addprefix build/,$(TEMPLATES))
 
 .PHONY: all test clean
@@ -14,10 +15,8 @@ build:
 build/test_od_util: tests/test_od_util.c $(SRC) include/od_util.h | build
 	$(CC) $(CFLAGS) $< $(SRC) -o $@
 
-build/%: templates/%.c | build
-	$(CC) $(CFLAGS) $< -o $@
-
-build/grid_bfs: templates/grid_bfs.c $(SRC) include/od_util.h | build
+# 所有模板统一链接工具库；用不到 od_util 的模板链接它也无害（无 main 冲突）
+build/%: templates/%.c $(SRC) include/od_util.h | build
 	$(CC) $(CFLAGS) $< $(SRC) -o $@
 
 test: $(TESTS)
