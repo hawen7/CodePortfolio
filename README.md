@@ -20,6 +20,7 @@ Qt 网络通信工具、Linux 网络编程、以及几个配套小工具。按�
 | `linux-network/` | C11 / POSIX | epoll ET、select 对照、非阻塞 connect、线程池、mmap 文件 I/O | Linux 下 `make` + 冒烟脚本 |
 | `python-tools/` | Python3 | 串口日志解析、CSV 合并、固件补齐与 CRC32 打包 | 标准库，直接运行 |
 | `od-prep/` | C11 | 核心代码模式机考工具库（动态数组/栈/环形队列/链式哈希/字符串分割/比较器）+ 10 类母题模板（字符串/哈希/多级排序/模拟贪心/单调栈/滑动窗口/区间合并/网格 BFS/背包 DP/二分答案）+ 刷题记录表模板 | `make test` 11 组自测全通过、零警告 |
+| `leetcode/` | C11 | 力扣刷题记录：按考点的题单、逐题原始代码与水平分析、可编译的正解与边界自测 | `make test` 零警告，正解 8/8 通过 |
 | `docs/` | — | 构建验证记录、代码讲解提纲 | — |
 
 ## 与简历技能的对应
@@ -27,6 +28,7 @@ Qt 网络通信工具、Linux 网络编程、以及几个配套小工具。按�
 | 简历里的说法 | 这里能看到的证据 |
 | --- | --- |
 | 环形缓冲、常用数据结构、CRC 校验机制 | `c-algorithms/` |
+| 常用算法与数据结构、持续写代码的习惯 | `leetcode/`（逐题记录与水平追踪）、`od-prep/`（母题模板） |
 | ADC 规则组 + TIM TRGO + DMA 双缓冲、VREFINT 自校准 | `stm32-drivers/bsp/src/adc.c` |
 | 粘包/丢包/异常数据处理、3.5T 帧间隔、Modbus-RTU | `stm32-drivers/app/` |
 | Socket / TCP/IP / select / epoll、进程线程 | `linux-network/` |
@@ -41,6 +43,8 @@ Qt 网络通信工具、Linux 网络编程、以及几个配套小工具。按�
 cd c-algorithms && make test
 # 机考 C 工具库与母题模板
 cd od-prep && make test
+# 力扣刷题记录与自测
+cd leetcode && make test
 # C++ 与 Qt（需要 Qt6 + MinGW）
 cd cpp-practice && cmake -S . -B build -G "MinGW Makefiles" && cmake --build build
 cd qt-toolbox   && cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_PREFIX_PATH=<Qt6>/mingw_64 && cmake --build build
