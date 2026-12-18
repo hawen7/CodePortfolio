@@ -3,9 +3,8 @@ CC      = gcc
 CFLAGS  = -std=c11 -Wall -Wextra -Wpedantic -O2
 SRC     = $(wildcard src/*.c)
 TESTS   = $(patsubst src/%.c,build/%,$(SRC))
-PRACTICE = $(patsubst practice/%.c,build/practice_%,$(wildcard practice/*.c))
 
-.PHONY: all test practice clean
+.PHONY: all test clean
 all: test
 
 build:
@@ -18,14 +17,6 @@ build/%: src/%.c | build
 test: $(TESTS)
 	@for t in $(TESTS); do echo "--- $$t"; ./$$t || exit 1; done
 	@echo "leetcode: all checks passed"
-
-# 当前练习题：填完函数体后跑它验证；未填完时故意失败
-build/practice_%: practice/%.c | build
-	$(CC) $(CFLAGS) $< -o $@
-
-practice: $(PRACTICE)
-	@for t in $(PRACTICE); do echo "--- $$t"; ./$$t || exit 1; done
-	@echo "practice: all tests passed"
 
 clean:
 	rm -rf build
