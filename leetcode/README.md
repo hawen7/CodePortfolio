@@ -27,8 +27,9 @@ cd leetcode && make practice   # 当前练习题：填完函数体后跑，全�
 已完成：#001 283、#002 160、#003 206、#004 234、#005 141、#006 21。当前画像见 `能力画像.md`。
 用户可以自由选题，题单只是备选；记录中会区分一次性独立通过、看参考答案后重写等情况。
 
-可选练习：`practice/27_remove_element.c`，只改 `remove_element` 的函数体，
-8 组边界自测已铺好；它不是强制下一题。想继续链表主线可做 141 或 203。
+当前练习：`practice/94_binary_tree_inorder_traversal.c`，只改 `inorderTraversal` 的函数体，
+9 组边界自测已铺好；核心代码模式要求 `malloc` 返回数组并填 `*returnSize`。
+`practice/27_remove_element.c` 保留为可选练习，不是强制下一题。
 
 ## 记录格式（每道题固定这七项）
 
